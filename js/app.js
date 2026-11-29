@@ -10,7 +10,7 @@
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
   };
-  MF.lang = store.get('mf.lang', 'en');
+  MF.lang = store.get('mf.lang', (navigator.language || '').toLowerCase().indexOf('he') === 0 ? 'he' : 'en');
   let progress = store.get('mf.progress', {});
 
   /* ---------- theme (default dark) ---------- */
