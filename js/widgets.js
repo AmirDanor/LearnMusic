@@ -109,8 +109,8 @@
     const play = (g, m) => { pluck(m, 0, 1.4); g.classList.add('on'); setTimeout(() => g.classList.remove('on'), 300); };
     whiteM.forEach((m, i) => {
       const g = S('g', {}, [S('rect', { x: i * ww + 1, y: 1, width: ww, height: H0, class: 'wk', rx: 3 }),
-        S('text', { x: i * ww + 1 + ww / 2, y: H0 - (he ? 30 : 12), 'font-size': 15, 'font-weight': 700, fill: '#1c2333' }, whiteN[i])]);
-      if (he) g.append(S('text', { x: i * ww + 1 + ww / 2, y: H0 - 10, 'font-size': 12, fill: '#5d6679' }, SOLFEGE[whiteN[i]]));
+        S('text', { x: i * ww + 1 + ww / 2, y: H0 - (he ? 30 : 12), 'font-size': 15, 'font-weight': 700, fill: 'var(--ink)' }, whiteN[i])]);
+      if (he) g.append(S('text', { x: i * ww + 1 + ww / 2, y: H0 - 10, 'font-size': 12, fill: 'var(--muted)' }, SOLFEGE[whiteN[i]]));
       g.addEventListener('click', () => play(g, m));
       svg.append(g);
     });
@@ -201,22 +201,22 @@
     const base = pos.length && Math.max.apply(null, c.f) > 5 ? Math.min.apply(null, pos) : 1;
     const W = 116, sx = i => 20 + i * 14, fy = j => 38 + j * 20;
     const svg = S('svg', { viewBox: `0 0 ${W} 150` });
-    svg.append(S('line', { x1: sx(0), x2: sx(5), y1: fy(0), y2: fy(0), stroke: '#1c2333', 'stroke-width': base === 1 ? 4 : 1.2 }));
-    for (let j = 1; j <= 5; j++) svg.append(S('line', { x1: sx(0), x2: sx(5), y1: fy(j), y2: fy(j), stroke: '#9aa1b2', 'stroke-width': 1 }));
-    for (let i = 0; i < 6; i++) svg.append(S('line', { x1: sx(i), x2: sx(i), y1: fy(0), y2: fy(5), stroke: '#6b7385', 'stroke-width': 1 }));
-    if (base > 1) svg.append(S('text', { x: sx(5) + 7, y: fy(0) + 14, 'font-size': 10, fill: '#5d6679' }, base + 'fr'));
+    svg.append(S('line', { x1: sx(0), x2: sx(5), y1: fy(0), y2: fy(0), stroke: 'var(--ink)', 'stroke-width': base === 1 ? 4 : 1.2 }));
+    for (let j = 1; j <= 5; j++) svg.append(S('line', { x1: sx(0), x2: sx(5), y1: fy(j), y2: fy(j), stroke: 'var(--muted)', 'stroke-width': 1 }));
+    for (let i = 0; i < 6; i++) svg.append(S('line', { x1: sx(i), x2: sx(i), y1: fy(0), y2: fy(5), stroke: 'var(--muted)', 'stroke-width': 1 }));
+    if (base > 1) svg.append(S('text', { x: sx(5) + 7, y: fy(0) + 14, 'font-size': 10, fill: 'var(--muted)' }, base + 'fr'));
     c.f.forEach((v, i) => {
-      if (v === -1) svg.append(S('text', { x: sx(i), y: 28, 'font-size': 12, 'text-anchor': 'middle', fill: '#5d6679' }, '×'));
-      else if (v === 0) svg.append(S('circle', { cx: sx(i), cy: 23, r: 4, fill: 'none', stroke: '#5d6679', 'stroke-width': 1.3 }));
+      if (v === -1) svg.append(S('text', { x: sx(i), y: 28, 'font-size': 12, 'text-anchor': 'middle', fill: 'var(--muted)' }, '×'));
+      else if (v === 0) svg.append(S('circle', { cx: sx(i), cy: 23, r: 4, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.3 }));
     });
     if (c.barre) {
       const [fr, a, b] = c.barre, cy = fy(fr - base) + 10;
-      svg.append(S('rect', { x: sx(a) - 6, y: cy - 7, width: sx(b) - sx(a) + 12, height: 14, rx: 7, fill: '#3550d6' }));
+      svg.append(S('rect', { x: sx(a) - 6, y: cy - 7, width: sx(b) - sx(a) + 12, height: 14, rx: 7, fill: 'var(--primary)' }));
     }
     c.f.forEach((v, i) => {
       if (v <= 0) return;
       const cy = fy(v - base) + 10;
-      svg.append(S('circle', { cx: sx(i), cy, r: 7, fill: '#3550d6' }));
+      svg.append(S('circle', { cx: sx(i), cy, r: 7, fill: 'var(--primary)' }));
       if (c.g[i]) svg.append(S('text', { x: sx(i), y: cy + 3.5, 'font-size': 10, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, c.g[i]));
     });
     wrap.append(svg, H('div', { class: 'cn' }, name));

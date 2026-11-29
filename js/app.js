@@ -13,6 +13,15 @@
   MF.lang = store.get('mf.lang', (navigator.language || '').indexOf('he') === 0 ? 'he' : 'en');
   let progress = store.get('mf.progress', {});
 
+  /* ---------- theme (default dark) ---------- */
+  const themeBtn = document.getElementById('theme-btn');
+  const applyTheme = t => { document.documentElement.dataset.theme = t; themeBtn.textContent = t === 'dark' ? '☀' : '☾'; };
+  applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  themeBtn.addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(t); store.set('mf.theme', t);
+  });
+
   /* ---------- i18n ---------- */
   MF.t = k => (MF.ui[MF.lang] && MF.ui[MF.lang][k]) || MF.ui.en[k] || k;
   const L = o => (o ? (o[MF.lang] != null ? o[MF.lang] : o.en) : '');
